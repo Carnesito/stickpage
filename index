@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO -->
+  <title>Stick Sprint — Official Endless Runner Arcade</title>
+  <meta name="description" content="Official website and privacy policy of Stick Sprint for Android. Run, jump and slide with ragdoll physics in the ultimate stickman arcade runner.">
+  <meta name="author" content="Stick Sprint Studio">
+  <meta name="theme-color" content="#07090E">
+  <link rel="canonical" href="">
+
+  <!-- OpenGraph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Stick Sprint — Official Endless Runner Arcade">
+  <meta property="og:description" content="Run, jump, slide and survive tracks full of saws, explosive barrels and deadly traps with dynamic ragdoll physics.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Stick Sprint">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Stick Sprint — Official Endless Runner Arcade">
+  <meta name="twitter:description" content="The ultimate stickman arcade runner. Available on Android.">
+
+  <!-- Favicon (inline SVG) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307090E'/%3E%3Cg stroke='%2300F0FF' stroke-width='5' stroke-linecap='round' fill='none'%3E%3Ccircle cx='34' cy='14' r='7'/%3E%3Cpath d='M32 24l-2 15M31 28l12 5M31 28l-13 7M30 39l9 15M30 39l-13 11'/%3E%3C/g%3E%3C/svg%3E">
+
+  <!-- Fonts: Orbitron (headings) + Outfit (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "Stick Sprint",
+    "description": "Stickman arcade runner with ragdoll physics, 13 obstacle types, 62 cosmetics and campaign, endless and 1v3 multiplayer modes.",
+    "genre": ["Endless Runner", "Arcade", "Parkour"],
+    "gamePlatform": "Android",
+    "operatingSystem": "ANDROID",
+    "applicationCategory": "GameApplication",
+    "author": { "@type": "Organization", "name": "Stick Sprint Studio" },
+    "publisher": "Stick Sprint Studio",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+
+  <style>
+    /* ================================================================
+       STICK SPRINT — Landing + Privacy Policy
+       Dark arcade aesthetic · Neon cyan / Sunset amber
+       ================================================================ */
+
+    :root {
+      --bg: #07090E;
+      --surface: #0F172A;
+      --surface-2: #1E293B;
+      --cyan: #38BDF8;
+      --cyan-bright: #00F0FF;
+      --amber: #FB923C;
+      --amber-deep: #EA580C;
+      --emerald: #10B981;
+      --gold: #FBBF24;
+      --text: #E2E8F0;
+      --text-dim: #94A3B8;
+      --text-faint: #64748B;
+      --font-title: 'Orbitron', sans-serif;
+      --font-body: 'Outfit', sans-serif;
+      --radius: 18px;
+      --header-h: 74px;
+      --container: 1160px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Decorative background: grid + color nebulas */
+    .bg-decor {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+    }
+    .bg-decor::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 35%, transparent 100%);
+    }
+    .bg-decor::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 620px 460px at 12% -6%, rgba(56, 189, 248, 0.14), transparent 65%),
+        radial-gradient(ellipse 700px 520px at 96% 14%, rgba(251, 146, 60, 0.09), transparent 65%),
+        radial-gradient(ellipse 800px 620px at 50% 118%, rgba(56, 189, 248, 0.08), transparent 70%);
+    }
+
+    img, svg { display: block; max-width: 100%; }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { color: var(--cyan-bright); }
+
+    .container {
+      width: min(var(--container), 100% - 2.5rem);
+      margin-inline: auto;
+    }
+
+    section { scroll-margin-top: calc(var(--header-h) + 14px); }
+
+    ::selection { background: rgba(56, 189, 248, 0.35); color: #fff; }
+
+    .skip-link {
+      position: absolute;
+      left: 1rem;
+      top: -100px;
+      z-index: 200;
+      background: var(--cyan);
+      color: #04121d;
+      font-weight: 700;
+      padding: 0.6rem 1.1rem;
+      border-radius: 10px;
+      transition: top 0.2s;
+    }
+    .skip-link:focus { top: 1rem; color: #04121d; }
+
+    /* ================================================================
+       HEADER / NAVIGATION
+       ================================================================ */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      height: var(--header-h);
+      display: flex;
+      align-items: center;
+      transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+      border-bottom: 1px solid transparent;
+    }
+    .site-header.scrolled {
+      background: rgba(7, 9, 14, 0.82);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      border-bottom-color: rgba(56, 189, 248, 0.14);
+      box-shadow: 0 10px 34px rgba(0, 0, 0, 0.45);
+    }
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: var(--text);
+      flex-shrink: 0;
+    }
+    .brand:hover { color: #fff; }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(140deg, rgba(56, 189, 248, 0.18), rgba(15, 23, 42, 0.9));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.22);
+    }
+    .brand-name {
+      font-family: var(--font-title);
+      font-weight: 800;
+      font-size: 0.98rem;
+      letter-spacing: 0.14em;
+    }
+    .brand-name em {
+      font-style: normal;
+      color: var(--cyan);
+    }
+
+    .site-nav ul {
+      display: flex;
+      align-items: center;
+      gap: 1.6rem;
+      list-style: none;
+    }
+    .site-nav a {
+      font-size: 0.93rem;
+      font-weight: 500;
+      color: var(--text-dim);
+      padding: 0.35rem 0;
+      position: relative;
+      transition: color 0.2s;
+    }
+    .site-nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 100%;
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--cyan), var(--cyan-bright));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s;
+    }
+    .site-nav a:hover,
+    .site-nav a.active { color: var(--cyan-bright); }
+    .site-nav a:hover::after,
+    .site-nav a.active::after { transform: scaleX(1); }
+
+    .nav-cta {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: #1a0d02;
+      background: linear-gradient(135deg, var(--amber), var(--amber-deep));
+      padding: 0.62rem 1.15rem;
+      border-radius: 999px;
+      box-shadow: 0 6px 22px rgba(251, 146, 60, 0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .nav-cta:hover {
+      color: #1a0d02;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(251, 146, 60, 0.5);
+    }
+    .nav-cta svg { width: 14px; height: 14px; }
+
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 10px;
+      width: 44px;
+      height: 44px;
+      cursor: pointer;
+      color: var(--cyan);
+      place-items: center;
+    }
+    .nav-toggle:focus-visible { outline: 2px solid var(--cyan-bright); outline-offset: 2px; }
+
+    /* ================================================================
+       BUTTONS
+       ================================================================ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      border-radius: 14px;
+      font-weight: 700;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      cursor: pointer;
+    }
+    .btn-play {
+      background: #0b0d12;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      padding: 0.55rem 1.25rem 0.55rem 0.9rem;
+      color: var(--text);
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.5);
+    }
+    .btn-play:hover {
+      color: #fff;
+      transform: translateY(-3px);
+      border-color: rgba(56, 189, 248, 0.6);
+      box-shadow: 0 14px 34px rgba(56, 189, 248, 0.22);
+    }
+    .btn-play .gp-text small {
+      display: block;
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: var(--text-dim);
+      text-transform: uppercase;
+    }
+    .btn-play .gp-text span {
+      display: block;
+      font-size: 1.12rem;
+      font-weight: 600;
+      line-height: 1.15;
+      color: #fff;
+    }
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: var(--cyan);
+      padding: 0.95rem 1.6rem;
+      font-size: 0.95rem;
+    }
+    .btn-ghost:hover {
+      color: var(--cyan-bright);
+      border-color: var(--cyan-bright);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(56, 189, 248, 0.16);
+    }
+    .btn:focus-visible { outline: 2px solid var(--cyan-bright); outline-offset: 3px; }
+
+    /* ================================================================
+       HERO
+       ================================================================ */
+    .hero {
+      position: relative;
+      padding-top: calc(var(--header-h) + clamp(2.5rem, 7vh, 5rem));
+      padding-bottom: clamp(3.5rem, 8vh, 6rem);
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      align-items: center;
+      gap: clamp(2rem, 5vw, 4rem);
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: var(--font-title);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      color: var(--cyan-bright);
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      margin-bottom: 1.4rem;
+    }
+    .hero-eyebrow svg { width: 13px; height: 13px; }
+
+    .hero h1 {
+      font-family: var(--font-title);
+      font-weight: 900;
+      font-size: clamp(2.5rem, 6.2vw, 4.3rem);
+      line-height: 1.04;
+      letter-spacing: 0.02em;
+      background: linear-gradient(115deg, #fff 15%, var(--cyan-bright) 55%, var(--cyan) 90%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 60px rgba(56, 189, 248, 0.25);
+      margin-bottom: 0.7rem;
+    }
+    .hero h2 {
+      font-family: var(--font-title);
+      font-weight: 700;
+      font-size: clamp(1rem, 2.1vw, 1.35rem);
+      color: var(--amber);
+      letter-spacing: 0.06em;
+      margin-bottom: 1.3rem;
+    }
+    .hero-sub {
+      color: var(--text-dim);
+      font-size: clamp(1rem, 1.5vw, 1.12rem);
+      font-weight: 300;
+      max-width: 36rem;
+      margin-bottom: 2.2rem;
+    }
+    .hero-sub strong { color: var(--text); font-weight: 600; }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2.2rem;
+    }
+
+    .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      list-style: none;
+    }
+    .hero-chips li {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-dim);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: rgba(15, 23, 42, 0.55);
+      padding: 0.38rem 0.85rem;
+      border-radius: 999px;
+    }
+    .hero-chips li b { color: var(--cyan); font-weight: 700; }
+
+    /* --- Phone with the game scene --- */
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      position: relative;
+    }
+    .hero-visual::before {
+      content: "";
+      position: absolute;
+      inset: -8% -14%;
+      background:
+        radial-gradient(ellipse 55% 45% at 40% 38%, rgba(56, 189, 248, 0.2), transparent 70%),
+        radial-gradient(ellipse 45% 40% at 70% 72%, rgba(251, 146, 60, 0.14), transparent 70%);
+      filter: blur(12px);
+      z-index: -1;
+    }
+
+    .phone {
+      position: relative;
+      width: min(300px, 78vw);
+      aspect-ratio: 9 / 19.2;
+      border-radius: 42px;
+      background: #0b0f18;
+      border: 3px solid #26334b;
+      box-shadow:
+        0 0 0 6px #0d1220,
+        0 34px 80px rgba(0, 0, 0, 0.65),
+        0 0 70px rgba(56, 189, 248, 0.14),
+        inset 0 0 24px rgba(0, 0, 0, 0.8);
+      overflow: hidden;
+    }
+    .phone-scene { position: absolute; inset: 0; }
+    .phone-notcha {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 34%;
+      height: 14px;
+      border-radius: 999px;
+      background: #05070b;
+      border: 1px solid #1c2637;
+      z-index: 5;
+    }
+    .phone-hud {
+      position: absolute;
+      top: 38px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      z-index: 5;
+      font-family: var(--font-title);
+      pointer-events: none;
+    }
+    .hud-distance {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #fff;
+      text-shadow: 0 0 14px rgba(56, 189, 248, 0.9);
+    }
+    .hud-coins {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--gold);
+      text-shadow: 0 0 12px rgba(251, 191, 36, 0.7);
+    }
+    .hud-coins::before {
+      content: "";
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fde68a, var(--gold) 60%, #b45309);
+      box-shadow: 0 0 10px rgba(251, 191, 36, 0.8);
+    }
+
+    /* SVG scene animations */
+    .phone-scene .spin { animation: spin 2.6s linear infinite; transform-box: fill-box; transform-origin: center; }
+    .phone-scene .runner { animation: bob 0.55s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .phone-scene .aura { animation: pulseAura 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .phone-scene .coin   { animation: coinFloat 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .phone-scene .coin.c2 { animation-delay: 0.5s; }
+    .phone-scene .coin.c3 { animation-delay: 1.1s; }
+    .phone-scene .streak { animation: streak 1.1s linear infinite; }
+    .phone-scene .streak.s2 { animation-delay: 0.35s; }
+    .phone-scene .streak.s3 { animation-delay: 0.7s; }
+    .phone-scene .planet { animation: drift 14s ease-in-out infinite alternate; }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    @keyframes pulseAura { 0%, 100% { opacity: 0.35; transform: scale(1); } 50% { opacity: 0.62; transform: scale(1.08); } }
+    @keyframes coinFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+    @keyframes streak { 0% { opacity: 0; transform: translateX(14px); } 35% { opacity: 0.85; } 100% { opacity: 0; transform: translateX(-26px); } }
+    @keyframes drift { from { transform: translateY(0); } to { transform: translateY(12px); } }
+
+    /* ================================================================
+       GENERIC SECTIONS
+       ================================================================ */
+    .section { padding-block: clamp(4rem, 9vw, 6.8rem); position: relative; }
+
+    .section-head { max-width: 46rem; margin-bottom: clamp(2.2rem, 5vw, 3.4rem); }
+    .section-head.center { margin-inline: auto; text-align: center; }
+
+    .eyebrow {
+      display: inline-block;
+      font-family: var(--font-title);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      color: var(--cyan-bright);
+      margin-bottom: 0.8rem;
+    }
+    .section-head h2 {
+      font-family: var(--font-title);
+      font-weight: 800;
+      font-size: clamp(1.6rem, 3.4vw, 2.4rem);
+      line-height: 1.18;
+      letter-spacing: 0.02em;
+    }
+    .section-head p {
+      margin-top: 0.9rem;
+      color: var(--text-dim);
+      font-weight: 300;
+      font-size: 1.02rem;
+    }
+
+    /* Reveal on scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.in { opacity: 1; transform: none; }
+    .reveal.d1 { transition-delay: 0.08s; }
+    .reveal.d2 { transition-delay: 0.16s; }
+    .reveal.d3 { transition-delay: 0.24s; }
+
+    /* ================================================================
+       FEATURES
+       ================================================================ */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: 1.3rem;
+    }
+    .feature-card {
+      background: linear-gradient(165deg, rgba(30, 41, 59, 0.55), rgba(15, 23, 42, 0.75));
+      border: 1px solid rgba(56, 189, 248, 0.14);
+      border-radius: var(--radius);
+      padding: 1.8rem 1.6rem;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+    .feature-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(56, 189, 248, 0.45);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5), 0 0 34px rgba(56, 189, 248, 0.1);
+    }
+    .feature-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 1.15rem;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--cyan-bright);
+      box-shadow: inset 0 0 18px rgba(56, 189, 248, 0.08);
+    }
+    .feature-icon svg { width: 26px; height: 26px; }
+    .feature-card h3 {
+      font-family: var(--font-title);
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.65rem;
+    }
+    .feature-card p { color: var(--text-dim); font-size: 0.94rem; font-weight: 300; }
+    .feature-card p b { color: var(--text); font-weight: 600; }
+    .feature-tag {
+      display: inline-block;
+      margin-top: 1rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--emerald);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      background: rgba(16, 185, 129, 0.08);
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+    }
+
+    /* ================================================================
+       GAME MODES
+       ================================================================ */
+    .modes-section { background: linear-gradient(180deg, transparent, rgba(15, 23, 42, 0.5) 18%, rgba(15, 23, 42, 0.5) 82%, transparent); }
+    .modes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: 1.3rem;
+    }
+    .mode-card {
+      position: relative;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: var(--radius);
+      padding: 2rem 1.7rem 1.8rem;
+      overflow: hidden;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+    .mode-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+    }
+    .mode-card.m-cyan::before   { background: linear-gradient(90deg, var(--cyan), var(--cyan-bright)); box-shadow: 0 0 18px rgba(56, 189, 248, 0.55); }
+    .mode-card.m-gold::before   { background: linear-gradient(90deg, var(--gold), #f59e0b); box-shadow: 0 0 18px rgba(251, 191, 36, 0.5); }
+    .mode-card.m-amber::before  { background: linear-gradient(90deg, var(--amber), var(--amber-deep)); box-shadow: 0 0 18px rgba(251, 146, 60, 0.55); }
+    .mode-card:hover { transform: translateY(-6px); border-color: rgba(56, 189, 248, 0.35); }
+
+    .mode-num {
+      position: absolute;
+      top: 1.1rem;
+      right: 1.3rem;
+      font-family: var(--font-title);
+      font-size: 2.1rem;
+      font-weight: 900;
+      color: rgba(148, 163, 184, 0.12);
+    }
+    .mode-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 1.1rem;
+    }
+    .m-cyan .mode-icon { background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35); color: var(--cyan-bright); }
+    .m-gold .mode-icon { background: rgba(251, 191, 36, 0.1); border: 1px solid rgba(251, 191, 36, 0.35); color: var(--gold); }
+    .m-amber .mode-icon { background: rgba(251, 146, 60, 0.12); border: 1px solid rgba(251, 146, 60, 0.4); color: var(--amber); }
+    .mode-icon svg { width: 24px; height: 24px; }
+
+    .mode-card h3 {
+      font-family: var(--font-title);
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+    .mode-card > p { color: var(--text-dim); font-size: 0.93rem; font-weight: 300; margin-bottom: 1.1rem; }
+    .mode-card ul { list-style: none; display: grid; gap: 0.5rem; }
+    .mode-card ul li {
+      display: flex;
+      gap: 0.55rem;
+      align-items: baseline;
+      font-size: 0.88rem;
+      color: var(--text-dim);
+    }
+    .mode-card ul li::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      flex-shrink: 0;
+      transform: translateY(-2px) rotate(45deg);
+      background: var(--cyan);
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.7);
+    }
+    .m-gold ul li::before { background: var(--gold); box-shadow: 0 0 8px rgba(251, 191, 36, 0.7); }
+    .m-amber ul li::before { background: var(--amber); box-shadow: 0 0 8px rgba(251, 146, 60, 0.7); }
+
+    /* ================================================================
+       SUPPORT
+       ================================================================ */
+    .support-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: 1.3rem;
+    }
+    .support-card {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: var(--radius);
+      padding: 1.9rem 1.7rem;
+    }
+    .support-card h3 {
+      font-family: var(--font-title);
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .support-card h3 svg { width: 20px; height: 20px; color: var(--cyan-bright); }
+    .support-card p, .support-card li { color: var(--text-dim); font-size: 0.94rem; font-weight: 300; }
+    .support-card ul { list-style: none; display: grid; gap: 0.5rem; margin-top: 0.6rem; }
+    .support-card ul li { display: flex; gap: 0.55rem; align-items: baseline; }
+    .support-card ul li::before {
+      content: "";
+      width: 6px; height: 6px;
+      flex-shrink: 0;
+      transform: translateY(-2px) rotate(45deg);
+      background: var(--cyan);
+    }
+    .support-mail {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: var(--cyan-bright);
+    }
+    .support-mail:hover { text-decoration: underline; }
+
+    /* ================================================================
+       PRIVACY POLICY / TERMS (legal document)
+       ================================================================ */
+    .legal {
+      max-width: 52rem;
+      margin-inline: auto;
+      background: rgba(15, 23, 42, 0.5);
+      border: 1px solid rgba(56, 189, 248, 0.16);
+      border-radius: calc(var(--radius) + 6px);
+      padding: clamp(1.8rem, 4.5vw, 3.2rem);
+    }
+    .legal-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      align-items: center;
+      margin-bottom: 1.6rem;
+    }
+    .legal-badge {
+      font-family: var(--font-title);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+    }
+    .legal-badge.b-cyan { color: var(--cyan-bright); background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.35); }
+    .legal-badge.b-amber { color: var(--amber); background: rgba(251, 146, 60, 0.1); border: 1px solid rgba(251, 146, 60, 0.35); }
+    .legal-updated { font-size: 0.82rem; color: var(--text-faint); }
+
+    .legal h3 {
+      font-family: var(--font-title);
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--cyan);
+      letter-spacing: 0.02em;
+      margin: 2rem 0 0.7rem;
+      scroll-margin-top: calc(var(--header-h) + 20px);
+    }
+    .legal h3:first-of-type { margin-top: 1.2rem; }
+    .legal p {
+      color: var(--text-dim);
+      font-size: 0.96rem;
+      font-weight: 300;
+      line-height: 1.8;
+      margin-bottom: 0.9rem;
+    }
+    .legal p strong, .legal li strong { color: var(--text); font-weight: 600; }
+    .legal ul {
+      list-style: none;
+      margin: 0.4rem 0 1rem;
+      display: grid;
+      gap: 0.55rem;
+    }
+    .legal ul li {
+      color: var(--text-dim);
+      font-size: 0.94rem;
+      font-weight: 300;
+      line-height: 1.7;
+      padding-left: 1.3rem;
+      position: relative;
+    }
+    .legal ul li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.68em;
+      width: 7px;
+      height: 7px;
+      transform: rotate(45deg);
+      background: rgba(56, 189, 248, 0.7);
+    }
+    .legal .callout {
+      display: flex;
+      gap: 0.9rem;
+      align-items: flex-start;
+      background: rgba(56, 189, 248, 0.07);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-left: 4px solid var(--cyan);
+      border-radius: 12px;
+      padding: 1.1rem 1.25rem;
+      margin: 1.4rem 0;
+    }
+    .legal .callout svg { width: 20px; height: 20px; flex-shrink: 0; color: var(--cyan-bright); margin-top: 0.15rem; }
+    .legal .callout p { margin: 0; font-size: 0.92rem; }
+    .legal a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(56, 189, 248, 0.4); }
+    .legal .sub {
+      font-family: var(--font-title);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 1.4rem 0 0.5rem;
+    }
+
+    /* ================================================================
+       FOOTER
+       ================================================================ */
+    .site-footer {
+      border-top: 1px solid rgba(56, 189, 248, 0.14);
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.35), rgba(7, 9, 14, 0.9));
+      padding: 3rem 0 2rem;
+      margin-top: 2rem;
+    }
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 2rem;
+    }
+    .footer-brand p {
+      color: var(--text-dim);
+      font-size: 0.9rem;
+      font-weight: 300;
+      max-width: 22rem;
+      margin-top: 0.8rem;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.6rem;
+      list-style: none;
+    }
+    .footer-links a {
+      color: var(--text-dim);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .footer-links a:hover { color: var(--cyan-bright); }
+    .footer-bottom {
+      margin-top: 2.4rem;
+      padding-top: 1.6rem;
+      border-top: 1px solid rgba(148, 163, 184, 0.1);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.8rem;
+    }
+    .footer-bottom p { font-size: 0.8rem; color: var(--text-faint); font-weight: 300; }
+
+    /* ================================================================
+       RESPONSIVE
+       ================================================================ */
+    @media (max-width: 920px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero-sub { margin-inline: auto; }
+      .hero-actions { justify-content: center; }
+      .hero-chips { justify-content: center; }
+      .hero-visual { margin-top: 1rem; }
+    }
+
+    @media (max-width: 860px) {
+      .nav-toggle { display: grid; }
+      .site-nav {
+        position: absolute;
+        top: var(--header-h);
+        left: 0;
+        right: 0;
+        background: rgba(7, 9, 14, 0.96);
+        -webkit-backdrop-filter: blur(16px);
+        backdrop-filter: blur(16px);
+        border-bottom: 1px solid rgba(56, 189, 248, 0.16);
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.35s ease;
+      }
+      .site-nav.open { max-height: 420px; }
+      .site-nav ul {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 0.6rem 1.4rem 1.4rem;
+      }
+      .site-nav ul a {
+        display: block;
+        padding: 0.9rem 0.2rem;
+        font-size: 1rem;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+      }
+      .site-nav ul a::after { display: none; }
+      .nav-cta { display: none; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-actions .btn-ghost { width: 100%; justify-content: center; }
+      .btn-play { flex: 1; justify-content: center; }
+      .legal { padding: 1.5rem 1.2rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#contenido">Skip to content</a>
+  <div class="bg-decor" aria-hidden="true"></div>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-wrap">
+      <a class="brand" href="#inicio" aria-label="Stick Sprint — Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00F0FF" stroke-width="2" stroke-linecap="round">
+            <circle cx="13.5" cy="4.5" r="2.4"/>
+            <path d="M12.8 7.5l-1 5.4M12.3 8.8l4.5 1.8M12.3 8.8l-5 2.6M11.8 12.9l3.4 5.6M11.8 12.9l-4.9 4.1"/>
+          </svg>
+        </span>
+        <span class="brand-name">STICK <em>SPRINT</em></span>
+      </a>
+
+      <nav class="site-nav" id="siteNav" aria-label="Main navigation">
+        <ul>
+          <li><a href="#inicio" class="active">Home</a></li>
+          <li><a href="#caracteristicas">Features</a></li>
+          <li><a href="#modos">Game Modes</a></li>
+          <li><a href="#soporte">Support</a></li>
+          <li><a href="#privacidad">Privacy</a></li>
+        </ul>
+      </nav>
+
+      <a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.sticksprint.game" target="_blank" rel="noopener">
+        <svg viewBox="0 0 44 48" aria-hidden="true">
+          <path fill="#00C3FF" d="M13 24 L6 4 L6 24 Z"/>
+          <path fill="#FF3B44" d="M13 24 L6 44 L6 24 Z"/>
+          <path fill="#00F176" d="M13 24 L6 4 L38 24 Z"/>
+          <path fill="#FFE000" d="M13 24 L6 44 L38 24 Z"/>
+        </svg>
+        Download
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="Open navigation menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-eyebrow">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4.9 13.4h5.3L10 22l8.1-11.4h-5.3L13 2z"/></svg>
+            ENDLESS RUNNER ARCADE · ANDROID
+          </span>
+          <h1>STICK SPRINT</h1>
+          <h2>The Ultimate Stickman Arcade Runner</h2>
+          <p class="hero-sub">
+            Run, jump, slide and survive tracks full of <strong>saws</strong>,
+            <strong>explosive barrels</strong> and <strong>deadly traps</strong> with
+            dynamic ragdoll physics. No blood, no mercy: pure speed.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-play" href="https://play.google.com/store/apps/details?id=com.sticksprint.game" target="_blank" rel="noopener" aria-label="Download Stick Sprint on Google Play">
+              <svg width="26" height="28" viewBox="0 0 44 48" aria-hidden="true">
+                <path fill="#00C3FF" d="M13 24 L6 4 L6 24 Z"/>
+                <path fill="#FF3B44" d="M13 24 L6 44 L6 24 Z"/>
+                <path fill="#00F176" d="M13 24 L6 4 L38 24 Z"/>
+                <path fill="#FFE000" d="M13 24 L6 44 L38 24 Z"/>
+              </svg>
+              <span class="gp-text">
+                <small>Get it on</small>
+                <span>Google Play</span>
+              </span>
+            </a>
+            <a class="btn btn-ghost" href="#caracteristicas">Explore the game
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m0 0 6-6m-6 6-6-6"/></svg>
+            </a>
+          </div>
+
+          <ul class="hero-chips">
+            <li><b>60</b> FPS smooth</li>
+            <li><b>13</b> obstacle types</li>
+            <li><b>62</b> cosmetics &amp; auras</li>
+            <li><b>Offline</b>-first</li>
+          </ul>
+        </div>
+
+        <!-- Phone mockup with game scene -->
+        <div class="hero-visual">
+          <div class="phone" role="img" aria-label="Illustrative screenshot of the game: a stickman with a cyan aura runs past a saw while collecting coins">
+            <div class="phone-notcha"></div>
+            <div class="phone-hud">
+              <span class="hud-distance">1,248 m</span>
+              <span class="hud-coins">340</span>
+            </div>
+
+            <svg class="phone-scene" viewBox="0 0 320 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#0E1B33"/>
+                  <stop offset="0.55" stop-color="#0A1120"/>
+                  <stop offset="1" stop-color="#07090E"/>
+                </linearGradient>
+                <radialGradient id="auraGrad" cx="0.5" cy="0.5" r="0.5">
+                  <stop offset="0" stop-color="#00F0FF" stop-opacity="0.85"/>
+                  <stop offset="0.55" stop-color="#38BDF8" stop-opacity="0.28"/>
+                  <stop offset="1" stop-color="#38BDF8" stop-opacity="0"/>
+                </radialGradient>
+                <filter id="glowCyan" x="-60%" y="-60%" width="220%" height="220%">
+                  <feGaussianBlur stdDeviation="4" result="b"/>
+                  <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+                <filter id="glowAmber" x="-80%" y="-80%" width="260%" height="260%">
+                  <feGaussianBlur stdDeviation="3.4" result="b"/>
+                  <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+                <filter id="glowGold" x="-80%" y="-80%" width="260%" height="260%">
+                  <feGaussianBlur stdDeviation="2.6" result="b"/>
+                  <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+
+              <!-- sky and stars -->
+              <rect width="320" height="640" fill="url(#sky)"/>
+              <g fill="#94A3B8">
+                <circle cx="40" cy="70" r="1.6" opacity="0.7"/>
+                <circle cx="120" cy="44" r="1.1" opacity="0.5"/>
+                <circle cx="205" cy="88" r="1.4" opacity="0.6"/>
+                <circle cx="275" cy="55" r="1.8" opacity="0.75"/>
+                <circle cx="70" cy="150" r="1.2" opacity="0.45"/>
+                <circle cx="170" cy="120" r="1" opacity="0.4"/>
+                <circle cx="292" cy="175" r="1.3" opacity="0.5"/>
+              </g>
+
+              <!-- distant planet -->
+              <g class="planet" opacity="0.55">
+                <circle cx="252" cy="128" r="30" fill="none" stroke="#334155" stroke-width="3"/>
+                <circle cx="252" cy="128" r="30" fill="#0F172A" opacity="0.6"/>
+                <ellipse cx="252" cy="128" rx="46" ry="10" fill="none" stroke="#38BDF8" stroke-width="2" opacity="0.35" transform="rotate(-16 252 128)"/>
+              </g>
+
+              <!-- floating crystal -->
+              <g filter="url(#glowCyan)">
+                <polygon points="120,300 133,326 120,352 107,326" fill="rgba(56,189,248,0.28)" stroke="#38BDF8" stroke-width="2.5" stroke-linejoin="round"/>
+              </g>
+
+              <!-- ground -->
+              <rect x="0" y="500" width="320" height="140" fill="#0D1526"/>
+              <line x1="0" y1="500" x2="320" y2="500" stroke="#38BDF8" stroke-width="3" filter="url(#glowCyan)" opacity="0.9"/>
+              <g stroke="#1E293B" stroke-width="1.5">
+                <line x1="40" y1="500" x2="40" y2="640"/><line x1="100" y1="500" x2="100" y2="640"/>
+                <line x1="160" y1="500" x2="160" y2="640"/><line x1="220" y1="500" x2="220" y2="640"/>
+                <line x1="280" y1="500" x2="280" y2="640"/>
+                <line x1="0" y1="555" x2="320" y2="555" opacity="0.6"/>
+                <line x1="0" y1="610" x2="320" y2="610" opacity="0.4"/>
+              </g>
+
+              <!-- stackable boxes -->
+              <g stroke="#38BDF8" stroke-width="2.5" fill="#0F172A">
+                <rect x="46" y="470" width="32" height="30" rx="3"/>
+                <rect x="82" y="470" width="32" height="30" rx="3"/>
+                <rect x="64" y="438" width="32" height="30" rx="3"/>
+              </g>
+              <g stroke="#1E5064" stroke-width="1.5">
+                <line x1="46" y1="470" x2="78" y2="500"/><line x1="78" y1="470" x2="46" y2="500"/>
+                <line x1="82" y1="470" x2="114" y2="500"/><line x1="114" y1="470" x2="82" y2="500"/>
+                <line x1="64" y1="438" x2="96" y2="468"/><line x1="96" y1="438" x2="64" y2="468"/>
+              </g>
+
+              <!-- coins -->
+              <g filter="url(#glowGold)">
+                <circle class="coin" cx="150" cy="415" r="8" fill="#FBBF24"/>
+                <circle class="coin c2" cx="185" cy="428" r="8" fill="#FBBF24"/>
+                <circle class="coin c3" cx="167" cy="390" r="8" fill="#FBBF24"/>
+              </g>
+              <g fill="#b45309">
+                <circle cx="150" cy="415" r="3.4"/><circle cx="185" cy="428" r="3.4"/><circle cx="167" cy="390" r="3.4"/>
+              </g>
+
+              <!-- rotary saw -->
+              <g filter="url(#glowAmber)">
+                <g class="spin">
+                  <circle cx="258" cy="470" r="27" fill="none" stroke="#FB923C" stroke-width="6" stroke-dasharray="7 5.5"/>
+                  <circle cx="258" cy="470" r="7" fill="#EA580C"/>
+                </g>
+              </g>
+
+              <!-- stickman running with aura -->
+              <g>
+                <ellipse class="aura" cx="172" cy="438" rx="72" ry="98" fill="url(#auraGrad)"/>
+                <line class="streak" x1="52" y1="404" x2="98" y2="404" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
+                <line class="streak s2" x1="36" y1="434" x2="86" y2="434" stroke="#38BDF8" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+                <line class="streak s3" x1="58" y1="464" x2="102" y2="464" stroke="#38BDF8" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+                <g class="runner" filter="url(#glowCyan)">
+                  <g stroke="#F8FAFC" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                    <circle cx="178" cy="384" r="13" fill="#0F172A"/>
+                    <path d="M177 398 L171 446"/>
+                    <path d="M175 407 L199 421 L215 403"/>
+                    <path d="M175 407 L151 423 L138 441"/>
+                    <path d="M171 446 L195 469 L203 495"/>
+                    <path d="M171 446 L149 469 L127 489"/>
+                  </g>
+                </g>
+              </g>
+
+              <!-- bottom vignette -->
+              <rect x="0" y="560" width="320" height="80" fill="#07090E" opacity="0.55"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FEATURES ================= -->
+    <section class="section" id="caracteristicas">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">FEATURES</span>
+          <h2>Built to run, jump and never brake</h2>
+          <p>Every system in the game is tuned so that skill — and not money — is the only thing that matters.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card reveal">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="17" cy="4.5" r="2.2"/>
+                <path d="M15.7 6.9 12 11l-4-1.5M12 11l-1 5-4 4M12 11l3.5 3 1 6M13.5 12.5 18 14"/>
+              </svg>
+            </div>
+            <h3>Acrobatics &amp; Ragdoll Physics</h3>
+            <p>Fluid animations at <b>60 FPS</b> with flips, slides and dynamic ragdoll-style falls. Intense action <b>without blood</b>, suitable for every kind of player.</p>
+            <span class="feature-tag">60 FPS</span>
+          </article>
+
+          <article class="feature-card reveal d1">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="8"/>
+                <circle cx="12" cy="12" r="8" stroke-dasharray="4 3"/>
+                <circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/>
+              </svg>
+            </div>
+            <h3>13 Calibrated Obstacle Types</h3>
+            <p>Stackable boxes, breakable crystals you can slide through, <strong>rotary saws</strong>, explosive barrels, trampolines and crushers. Every trap can be learned, mastered and beaten.</p>
+            <span class="feature-tag">13 obstacles</span>
+          </article>
+
+          <article class="feature-card reveal d2">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 17c1.5-6 4-9 7-9s3.5 3 5 3 2.5-1.5 4-3"/>
+                <path d="M4 20h16" opacity="0.6"/>
+                <circle cx="19" cy="6" r="2.4"/>
+              </svg>
+            </div>
+            <h3>62 Cosmetics &amp; Aura System</h3>
+            <p>Unlockable hats, outfits and footwear, plus energy auras in <b>Super Saiyan</b> and <b>Matrix</b> style. Pure style: <b>no pay-to-win advantages</b>.</p>
+            <span class="feature-tag">No pay-to-win</span>
+          </article>
+
+          <article class="feature-card reveal d3">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="8.5"/>
+                <circle cx="12" cy="12" r="4.8"/>
+                <path d="M12 3.5v4M12 16.5v4M3.5 12h4M16.5 12h4"/>
+              </svg>
+            </div>
+            <h3>Honest, Non-Predatory Economy</h3>
+            <p>Coins earned <b>through skill</b>, daily rewards and mystery boxes. No aggressive seasons or pressure mechanics: you decide how and when to play.</p>
+            <span class="feature-tag">Skill-based coins</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GAME MODES ================= -->
+    <section class="section modes-section" id="modos">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow">GAME MODES</span>
+          <h2>Three ways to prove your speed</h2>
+        </div>
+
+        <div class="modes-grid">
+          <article class="mode-card m-cyan reveal">
+            <span class="mode-num">01</span>
+            <div class="mode-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 21V4"/><path d="M5 4h13l-2.5 3.5L18 11H5"/>
+              </svg>
+            </div>
+            <h3>Campaign Mode</h3>
+            <p>A hand-crafted progression to learn every mechanic and every trap.</p>
+            <ul>
+              <li>20 hand-designed levels</li>
+              <li>3 themed worlds</li>
+              <li>Calibrated, escalating difficulty</li>
+            </ul>
+          </article>
+
+          <article class="mode-card m-gold reveal d1">
+            <span class="mode-num">02</span>
+            <div class="mode-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+                <path d="M8 12c-2.5-3.5-6-3-6 0s3.5 3.5 6 0 3.5-3.5 6 0 3.5 3.5 6 0 3.5-3 6 0"/>
+              </svg>
+            </div>
+            <h3>Endless Mode</h3>
+            <p>The classic endless runner: go as far as you can and beat your own record.</p>
+            <ul>
+              <li>Distance measured in meters</li>
+              <li>Constantly progressive difficulty</li>
+              <li>Personal records to break</li>
+            </ul>
+          </article>
+
+          <article class="mode-card m-amber reveal d2">
+            <span class="mode-num">03</span>
+            <div class="mode-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="7.5" cy="6" r="2.4"/><path d="M3 20v-3a4.5 4.5 0 0 1 9 0v3"/>
+                <circle cx="17" cy="7.5" r="2.2"/><path d="M14.5 20v-2.5a3.8 3.8 0 0 1 5.6-3.3"/>
+                <path d="M12 3l1.8 2.2M12 3 9.8 4.6" opacity="0.7"/>
+              </svg>
+            </div>
+            <h3>1v3 Multiplayer</h3>
+            <p>Real-time competitive races against rivals who forgive no mistake.</p>
+            <ul>
+              <li>1-versus-3 races</li>
+              <li>Bots with adaptive AI</li>
+              <li>Fast, intense matches</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SUPPORT ================= -->
+    <section class="section" id="soporte">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">SUPPORT</span>
+          <h2>Questions, bugs or ideas?</h2>
+          <p>Stick Sprint's development listens to its players. Write to us and we'll get back to you as soon as possible.</p>
+        </div>
+
+        <div class="support-grid">
+          <div class="support-card reveal">
+            <h3>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/>
+              </svg>
+              Direct contact
+            </h3>
+            <p>For technical support, bug reports or privacy questions:</p>
+            <a class="support-mail" href="mailto:soporte@sticksprint.com">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+              soporte@sticksprint.com
+            </a>
+            <p style="margin-top:1rem; font-size:0.86rem;">We usually reply within 24–48 business hours.</p>
+          </div>
+
+          <div class="support-card reveal d1">
+            <h3>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/><path d="M12 17v.01M12 13.5c0-1.5 2-2 2-3.5a2 2 0 1 0-4 0"/>
+              </svg>
+              Before you write, include
+            </h3>
+            <ul>
+              <li>Your Android device model</li>
+              <li>Your Android version</li>
+              <li>A description of the issue (and a screenshot if possible)</li>
+              <li>The game version you have installed</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PRIVACY POLICY ================= -->
+    <section class="section" id="privacidad">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow">LEGAL</span>
+          <h2>Privacy Policy</h2>
+        </div>
+
+        <div class="legal reveal">
+          <div class="legal-meta">
+            <span class="legal-badge b-cyan">PRIVACY</span>
+            <span class="legal-badge b-amber">GDPR · CCPA · COPPA</span>
+            <span class="legal-updated">Last updated: August 21, 2026</span>
+          </div>
+
+          <p>This Privacy Policy describes how <strong>Stick Sprint Studio</strong> ("the developer", "we") handles information in connection with the mobile application <strong>Stick Sprint</strong> (<em>com.sticksprint.game</em>, hereinafter "the game" or "the application") available on Google Play. By using the game, you accept the practices described in this policy.</p>
+
+          <div class="callout">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3 4 6v6c0 5 3.4 7.9 8 9 4.6-1.1 8-4 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4.5"/>
+            </svg>
+            <p><strong>Stick Sprint is an offline-first game.</strong> Game data (coins, records, levels and cosmetics) is stored <strong>locally and encrypted</strong> on the user's device, and never leaves it to our own servers.</p>
+          </div>
+
+          <h3 id="responsable">1. Data Controller</h3>
+          <p>The data controller in connection with the game is <strong>Stick Sprint Studio</strong>, developed by <strong>Jose</strong>. For any matter related to the processing of personal data or the exercise of your rights, you can contact us at: <a href="mailto:soporte@sticksprint.com">soporte@sticksprint.com</a>.</p>
+
+          <h3 id="datos-recopilados">2. Data Collected by the Game</h3>
+          <p>Stick Sprint is designed under a <strong>minimal data collection</strong> principle:</p>
+          <ul>
+            <li><strong>Local storage:</strong> game progress (coins, records, unlocked levels and acquired cosmetics) is stored locally and encrypted in the device's internal storage (localStorage). This data is never sent to any developer server.</li>
+            <li><strong>No personal data on our own servers:</strong> the developer <strong>does NOT collect or store</strong> real names, passwords, email addresses or banking details on its own servers.</li>
+            <li><strong>No sensitive permissions:</strong> the game does not request access to contacts, camera, microphone, location or personal files.</li>
+          </ul>
+
+          <h3 id="terceros">3. Third-Party Services and Advertising</h3>
+          <p>The game uses the following third-party services, each subject to its own privacy policy:</p>
+
+          <p class="sub">3.1. Google AdMob (Google LLC)</p>
+          <ul>
+            <li>Used to display advertising (banners, interstitials and rewarded videos).</li>
+            <li>Google AdMob may process the <strong>Android Advertising ID</strong> and device diagnostic data in order to deliver ads and measure ad performance.</li>
+            <li>You can review Google's privacy policy at <a href="https://policies.google.com/privacy?hl=en" target="_blank" rel="noopener">policies.google.com/privacy</a> and Google's advertising information at <a href="https://policies.google.com/technologies/ads?hl=en" target="_blank" rel="noopener">policies.google.com/technologies/ads</a>.</li>
+          </ul>
+
+          <p class="sub">3.2. Google Play Billing</p>
+          <ul>
+            <li>In-app purchases (optional microtransactions) are handled securely through Google's servers, without the developer ever accessing your payment details.</li>
+            <li>Payment processing is subject to the <a href="https://play.google.com/intl/en_us/about/play-terms/" target="_blank" rel="noopener">Google Play Terms of Service</a>.</li>
+          </ul>
+
+          <h3 id="consentimiento">4. Consent and International Laws</h3>
+          <ul>
+            <li><strong>GDPR (General Data Protection Regulation, European Union):</strong> in compliance with the GDPR and through Google's <strong>UMP (User Messaging Platform)</strong>, user consent is requested the first time the game starts. Users may choose between <strong>personalized ads</strong> or <strong>non-personalized ads</strong>. This choice can be changed at any time from the game's settings or by resetting the advertising ID in your Android device settings.</li>
+            <li><strong>CCPA (California Consumer Privacy Act):</strong> we comply with the CCPA. We do not sell or share California residents' personal information for third-party advertising purposes beyond what is described in this policy. Californian users may exercise their rights of access, deletion and non-discrimination by writing to <a href="mailto:soporte@sticksprint.com">soporte@sticksprint.com</a>.</li>
+          </ul>
+
+          <h3 id="menores">5. Children's Privacy (COPPA)</h3>
+          <p>The game <strong>is not intentionally directed at children under 13 years of age</strong> and <strong>does not knowingly collect personally identifiable information from children</strong>, in compliance with COPPA (Children's Online Privacy Protection Act). If you are a parent or legal guardian and believe your child has provided personal information to the game, contact us at <a href="mailto:soporte@sticksprint.com">soporte@sticksprint.com</a> and we will take appropriate action, including deleting the data where technically possible.</p>
+
+          <h3 id="derechos">6. User Rights and Data Deletion</h3>
+          <ul>
+            <li><strong>Game data:</strong> since all game information is stored locally on the device, users can <strong>delete all their game data</strong> simply by clearing the app's data in their Android phone settings (<em>Settings → Apps → Stick Sprint → Storage → Clear data</em>) or by reinstalling the game.</li>
+            <li><strong>Advertising ID:</strong> you can reset or delete it under <em>Settings → Google → Ads → Delete advertising ID</em>, or turn off ad personalization at any time.</li>
+            <li><strong>GDPR/CCPA rights:</strong> to exercise your rights of access, rectification, deletion, objection or restriction of processing, write to <a href="mailto:soporte@sticksprint.com">soporte@sticksprint.com</a>.</li>
+          </ul>
+
+          <h3 id="modificaciones">7. Changes to this Policy</h3>
+          <p>We may update this Privacy Policy from time to time to reflect changes in the game or in applicable legislation. The current version will always be published on this page, along with its update date. We recommend reviewing it periodically.</p>
+
+          <h3 id="contacto-privacidad">8. Contact</h3>
+          <p>If you have questions about this Privacy Policy or about how your data is handled, you can contact <strong>Stick Sprint Studio</strong> at: <a href="mailto:soporte@sticksprint.com">soporte@sticksprint.com</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TERMS AND CONDITIONS ================= -->
+    <section class="section" id="terminos" style="padding-top:0;">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow">LEGAL</span>
+          <h2>Terms and Conditions of Service</h2>
+        </div>
+
+        <div class="legal reveal">
+          <div class="legal-meta">
+            <span class="legal-badge b-amber">TERMS OF SERVICE</span>
+            <span class="legal-updated">Last updated: August 21, 2026</span>
+          </div>
+
+          <h3>1. Acceptance of the terms</h3>
+          <p>By downloading, installing or using the Stick Sprint application, you agree to be bound by these Terms and Conditions of Service. If you do not agree with any of them, do not use the application.</p>
+
+          <h3>2. License of use</h3>
+          <p>The user is granted a <strong>free, personal, non-transferable and non-exclusive license of use</strong> to install and play Stick Sprint on Android devices they own, in accordance with Google Play policies. This license does not allow copying, redistributing, selling or reverse-engineering the application.</p>
+
+          <h3>3. Purchases and virtual goods</h3>
+          <ul>
+            <li>The <strong>coins and virtual items</strong> available in the game (hats, outfits, footwear, auras and other cosmetics) are <strong>in-game items with no real-world monetary value</strong>.</li>
+            <li>In-app purchases are optional, are processed securely through <strong>Google Play Billing</strong>, and are subject to Google Play's terms, including its refund policies.</li>
+            <li>Virtual goods provide cosmetic benefits only and <strong>confer no competitive advantages</strong> (no pay-to-win).</li>
+          </ul>
+
+          <h3>4. Intellectual property</h3>
+          <p>All intellectual and industrial property rights over Stick Sprint — including its design, art, code, music and content — belong to <strong>Stick Sprint Studio</strong>. Any unauthorized reproduction, distribution or exploitation of the game or its elements is prohibited.</p>
+
+          <h3>5. Acceptable use</h3>
+          <p>The user agrees to use the game lawfully, not to alter its operation, not to use cheating or automation tools, and not to interfere with other players' experience.</p>
+
+          <h3>6. Limitation of liability</h3>
+          <p>The game is provided "as is" and "as available", without warranties of any kind. To the maximum extent permitted by law, Stick Sprint Studio shall not be liable for indirect damages, loss of local data or service interruptions. Progress stored locally may be lost if the app's data is cleared or the game is uninstalled.</p>
+
+          <h3>7. Changes to the service</h3>
+          <p>Stick Sprint Studio may update, modify or discontinue features of the game at any time, announcing news through app updates on Google Play.</p>
+
+          <h3>8. Governing law and contact</h3>
+          <p>For any question about these terms, contact <a href="mailto:soporte@sticksprint.com">soporte@sticksprint.com</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#inicio" aria-label="Stick Sprint — back to top">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00F0FF" stroke-width="2" stroke-linecap="round">
+                <circle cx="13.5" cy="4.5" r="2.4"/>
+                <path d="M12.8 7.5l-1 5.4M12.3 8.8l4.5 1.8M12.3 8.8l-5 2.6M11.8 12.9l3.4 5.6M11.8 12.9l-4.9 4.1"/>
+              </svg>
+            </span>
+            <span class="brand-name">STICK <em>SPRINT</em></span>
+          </a>
+          <p>The ultimate stickman arcade runner for Android. Run, jump, slide and survive.</p>
+        </div>
+
+        <ul class="footer-links">
+          <li><a href="#privacidad">Privacy Policy</a></li>
+          <li><a href="#terminos">Terms of Service</a></li>
+          <li><a href="#soporte">Contact</a></li>
+          <li><a href="https://play.google.com/store/apps/details?id=com.sticksprint.game" target="_blank" rel="noopener">Download</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-bottom">
+        <p>Copyright © 2026 Stick Sprint Studio. All rights reserved.</p>
+        <p>Google Play and the Google Play logo are trademarks of Google LLC.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* Header with background on scroll */
+      var header = document.getElementById('siteHeader');
+      var onScroll = function () {
+        header.classList.toggle('scrolled', window.scrollY > 12);
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      /* Mobile menu */
+      var toggle = document.getElementById('navToggle');
+      var nav = document.getElementById('siteNav');
+      toggle.addEventListener('click', function () {
+        var open = nav.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+      });
+      nav.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') {
+          nav.classList.remove('open');
+          toggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      /* Scroll reveal animations */
+      var reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        reveals.forEach(function (el) { io.observe(el); });
+      } else {
+        reveals.forEach(function (el) { el.classList.add('in'); });
+      }
+
+      /* Highlight the active navigation link */
+      var sections = document.querySelectorAll('main section[id]');
+      var navLinks = document.querySelectorAll('.site-nav ul a');
+      if ('IntersectionObserver' in window) {
+        var spy = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              navLinks.forEach(function (link) {
+                link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
+              });
+            }
+          });
+        }, { rootMargin: '-38% 0px -55% 0px' });
+        sections.forEach(function (s) { spy.observe(s); });
+      }
+    })();
+  </script>
+</body>
+</html>
